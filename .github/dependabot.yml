@@ -1,0 +1,29 @@
+# Weekly dependency updates, grouped so each ecosystem opens at most one PR a week.
+version: 2
+updates:
+    # Workflow actions: checkout, setup-python, cibuildwheel, upload/download-artifact.
+    -   package-ecosystem: github-actions
+        directory: /
+        schedule:
+            interval: weekly
+        groups:
+            actions:
+                patterns: [ "*" ]
+        commit-message:
+            prefix: ci
+
+    # requirements-dev.txt and the [build-system] / [project] tables in pyproject.toml.
+    -   package-ecosystem: pip
+        directory: /
+        schedule:
+            interval: weekly
+        groups:
+            python:
+                patterns: [ "*" ]
+        # These two decide the committed _physicsforge.pyi, so a bump must come with a
+        # regenerated stub (stub.yml fails otherwise). Bump them by hand, deliberately.
+        ignore:
+            -   dependency-name: pybind11
+            -   dependency-name: pybind11-stubgen
+        commit-message:
+            prefix: deps
